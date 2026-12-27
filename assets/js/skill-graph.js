@@ -11,11 +11,11 @@
 
     /* ---- Model ---- */
     const levelOf = sources => {
-        const n = t => sources.filter(s => data.sources[s] && data.sources[s].type === t).length;
+        const n = t => sources.filter(s => data.sources[s].type === t && !data.sources[s].capped).length;
         const jobs = n('job'), built = n('project') + n('research');
         if (jobs > 1 || (jobs && built)) return 4;
         if (jobs || built > 1) return 3;
-        return built ? 2 : 1;
+        return built || sources.some(s => data.sources[s].capped) ? 2 : 1;
     };
     const center = { kind: 'root', name: data.name, children: [] };
     const nodes = [center], skills = [];
@@ -60,10 +60,13 @@
     };
     const isSame = s => !!(selected && s && s.type === selected.type && s.value === selected.value);
     center.children.forEach(d => addChip($('[data-row=disc]'), d.name, { type: 'node', value: d }, d.color));
-    Object.entries(data.sources).forEach(([id, s]) => {
-        const row = s.type === 'project' ? 'project' : s.type === 'study' ? 'study' : 'job';
-        addChip($(`[data-row=${row}]`), s.name, { type: 'source', value: id });
+    const picker = $('.sg__picker');
+    [['Work', ['job', 'research']], ['Projects', ['project']], ['Study', ['study']]].forEach(([label, types]) => {
+        const box = el('optgroup'); box.label = label;
+        Object.entries(data.sources).filter(([, s]) => types.includes(s.type)).forEach(([id, s]) => { const o = el('option', '', s.name); o.value = id; box.append(o); });
+        picker.append(box);
     });
+    picker.addEventListener('change', () => select(picker.value ? { type: 'source', value: picker.value } : null));
     [4, 3, 2, 1].forEach(l => addChip($('[data-row=level]'), data.levels[l][0], { type: 'level', value: l }));
 
     /* ---- Graph ---- */
@@ -71,19 +74,8 @@
     const TAU = Math.PI * 2;
     let W = 0, compact = false, view = { x: 0, y: 0, k: 1 }, world;
 
-    const draw = () => {
-        const width = Math.round(stage.clientWidth);
-        if (!width || width === W) return;
-        W = width; compact = W < 600;
-        const R = W / 2;
-        const ring = compact ? { disc: R * .36, group: R * .64, skill: R - 14 }
-                             : { disc: R * .24, group: R * .42, skill: R - 142 };
-        svg.setAttribute('viewBox', `0 0 ${W} ${W}`);
-        svg.replaceChildren();
-        world = svgEl('g', {}, svg);
-        const links = svgEl('g', { fill: 'none' }, world), dots = svgEl('g', {}, world);
-
-        // every skill gets one slot on the circle, plus a small gap between groups
+    // every skill gets one slot on the circle, plus a small gap between groups
+    const layout = (R, ring) => {
         const gap = .7, slots = skills.length + gap * nodes.filter(n => n.kind === 'group').length;
         let slot = 0;
         const place = n => {
@@ -97,15 +89,33 @@
             n.r = r; n.x = R + r * Math.cos(n.a); n.y = R + r * Math.sin(n.a);
         };
         place(center);
+    };
+    const linkPath = (n, R) => {
+        const p = n.parent, m = (p.r + n.r) / 2, at = (r, a) => `${R + r * Math.cos(a)},${R + r * Math.sin(a)}`;
+        return `M${p.x},${p.y}C${at(m, p.a)} ${at(m, n.a)} ${n.x},${n.y}`;
+    };
+
+    const draw = () => {
+        const width = Math.round(stage.clientWidth);
+        if (!width || width === W) return;
+        W = width; compact = W < 600;
+        const R = W / 2;
+        const ring = compact ? { disc: R * .36, group: R * .64, skill: R - 14 }
+                             : { disc: R * .21, group: R * .36, skill: R - 142 };
+        svg.setAttribute('viewBox', `0 0 ${W} ${W}`);
+        svg.replaceChildren();
+        world = svgEl('g', {}, svg);
+        const links = svgEl('g', { fill: 'none' }, world), dots = svgEl('g', {}, world);
+
+        layout(R, ring);
 
         nodes.forEach(n => {
             if (n.parent) {
-                const p = n.parent, m = (p.r + n.r) / 2, at = (r, a) => `${R + r * Math.cos(a)},${R + r * Math.sin(a)}`;
-                n.link = svgEl('path', { d: `M${p.x},${p.y}C${at(m, p.a)} ${at(m, n.a)} ${n.x},${n.y}`, stroke: n.color, class: 'sg__link' }, links);
+                n.link = svgEl('path', { d: linkPath(n, R), stroke: n.color, class: 'sg__link' }, links);
             }
             const g = svgEl('g', { class: `sg__node sg__node--${n.kind}` }, dots);
             n.size = n.kind === 'root' ? (compact ? 24 : 32) : n.kind === 'disc' ? 9 : n.kind === 'group' ? 6 : 2.5 + n.level * 1.35;
-            n.dot = svgEl('circle', { cx: n.x, cy: n.y, r: n.size, fill: n.color || 'var(--second-color)' }, g);
+            n.dot = svgEl('circle', { cx: n.x, cy: n.y, r: n.size, fill: n.color || 'var(--ink)' }, g);
             if (n.kind === 'skill' && n.level === 1) { n.dot.setAttribute('fill', '#fff'); n.dot.setAttribute('stroke', n.color); n.dot.setAttribute('stroke-width', 1.75); }
             n.text = svgEl('text', {}, g); n.text.textContent = n.name;
             n.g = g; n.g.__node = n;
@@ -129,7 +139,7 @@
                 // a dot almost straight up gets its label on the side, clear of its neighbour's
                 const side = !compact && n.kind === 'disc' && Math.abs(Math.cos(n.a)) < .3 ? Math.sign(Math.cos(n.a)) || 1 : 0;
                 t.setAttribute('x', n.x + side * away);
-                t.setAttribute('y', n.kind === 'root' || side ? n.y : n.y + (n.y < W / 2 && !(compact && n.x > W / 2) ? -away : away + 9 / k));
+                t.setAttribute('y', n.kind === 'root' || side ? n.y : n.y + (compact && n.y < W / 2 && n.x <= W / 2 ? -away : away + 9 / k));
                 t.style.textAnchor = side ? (side < 0 ? 'end' : 'start') : 'middle';
                 t.setAttribute('font-size', (n.kind === 'root' ? (compact ? 11 : 14) : (compact ? 11.5 : 14)) / k);
             } else {
@@ -267,13 +277,13 @@
         close.addEventListener('click', () => select(null)); panel.append(close);
         const v = selected.value;
         if (selected.type === 'node' && v.kind === 'skill') {
-            head(`${v.disc.name} · ${v.parent.name}`, v.name, v.color);
-            const lv = el('p', 'sg__level'); lv.append(el('strong', '', data.levels[v.level][0]), ` · ${data.levels[v.level][1]}`); panel.append(lv);
+            head(`${v.disc.name}, ${v.parent.name}`, v.name, v.color);
+            const lv = el('p', 'sg__level'); lv.append(el('strong', '', data.levels[v.level][0]), `: ${data.levels[v.level][1].toLowerCase()}`); panel.append(lv);
             const ul = el('ul', 'sg__sources');
             v.sources.forEach(id => {
                 const s = data.sources[id], li = el('li'), b = el('button', 'sg__source', s.name); b.type = 'button';
                 b.addEventListener('click', () => select({ type: 'source', value: id }));
-                li.append(b, el('span', 'sg__muted', id === 'btech' ? v.courses.join(', ') : [s.role, s.when].filter(Boolean).join(' · ')));
+                li.append(b, el('span', 'sg__muted', id === 'btech' ? v.courses.join(', ') : [s.role, s.when].filter(Boolean).join(', ')));
                 ul.append(li);
             });
             panel.append(ul);
@@ -282,7 +292,7 @@
             panel.append(el('p', 'sg__muted', plural(found.size, 'skill')), skillChips(found));
         } else if (selected.type === 'source') {
             const s = data.sources[v];
-            head([s.role, s.when].filter(Boolean).join(' · '), s.name);
+            head([s.role, s.when].filter(Boolean).join(', '), s.name);
             panel.append(el('p', 'sg__muted', s.text));
             if (s.url) { const a = el('a', 'sg__link-out', 'View on GitHub'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; panel.append(a); }
             panel.append(skillChips(found));
@@ -314,6 +324,7 @@
     function select(sel) {
         selected = sel;
         if (!sel || sel.type !== 'search') search.value = '';
+        picker.value = sel && sel.type === 'source' ? sel.value : '';
         showPanel(paint());
         if (!world) return;
         if (sel && sel.type === 'node' && compact) focusOn(sel.value);
@@ -323,8 +334,10 @@
     root.addEventListener('keydown', e => { if (e.key === 'Escape' && selected) select(null); });
 
     const count = t => Object.values(data.sources).filter(s => t.includes(s.type)).length;
-    $('.sg__stats').textContent = `${skills.length} skills · ${count(['job', 'research'])} roles · ${count(['project'])} projects`;
+    document.querySelector('.sg__stats').textContent = `${skills.length} skills from ${count(['job', 'research'])} roles, ${count(['project'])} projects and my studies.`;
     root.hidden = false;
     showPanel(null); draw();
+    setTimeout(() => stage.classList.remove('is-new'), 1500);
+    window.skillGraph = { skills, select };
     if (window.ResizeObserver) new ResizeObserver(draw).observe(stage); else window.addEventListener('resize', draw);
 })();

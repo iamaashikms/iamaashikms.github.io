@@ -3,227 +3,272 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
+        <title>Aashik M S, Smart Systems and AI Engineer</title>
+        <meta name="description" content="Aashik M S builds software for the physical world: sensors, embedded systems, AI and web apps. M.Sc. student in Smart Systems at Universität Stuttgart.">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2317222e'/%3E%3C/svg%3E">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="assets/css/styles.css">
-
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-
-        <title>Aashik M S</title>
     </head>
     <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-                <div>
-                    <a href="#" class="nav__logo">Aashik</a>
-                </div>
-
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#skill-graph" class="nav__link">Skill Graph</a></li>
-                        <!-- <li class="nav__item"><a href="#work" class="nav__link">Work</a></li> -->
-                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                    </ul>
-                </div>
-
-                <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
-                    <i class='bx bx-menu'></i>
-                </button>
-            </nav>
+        <header class="header">
+            <div class="wrap">
+                <a href="#top" class="header__name">Aashik M S</a>
+                <nav class="header__links" aria-label="Sections">
+                    <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
         </header>
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__data">
-                    <h1 class="home__title">Hi,<br>I'm <span class="home__title-color">Aashik</span><br>Smart Systems &<br>AI Engineer</h1>
-
-                    <a href="#" class="button" onclick="window.open('https://www.linkedin.com/in/aashikms/')">Contact</a>
+        <main class="wrap" id="top">
+            <!-- ===== INTRODUCTION ===== -->
+            <div class="hero">
+                <div>
+                    <h1>Hi, I'm Aashik</h1>
+                    <p class="hero__lead">I build software for the physical world, from the sensor that takes a reading to the app that acts on it.</p>
                 </div>
-
-                <div class="home__social">
-                    <a href="" class="home__social-icon" onclick="window.open('https://www.linkedin.com/in/aashikms/')"><i class='bx bxl-linkedin'></i></a>
-                    <a href="" class="home__social-icon" onclick="window.open('https://github.com/iamaashikms')" ><i class='bx bxl-github' ></i></a>
-                </div>
-
-                <div class="home__img">
-                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <mask id="mask0" mask-type="alpha">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                        </mask>
-                        <g mask="url(#mask0)">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="50" y="60" href="assets/img/avatar.png"/>
-                        </g>
-                    </svg>
-                </div>
-            </section>
-
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title">About</h2>
-
-                <div class="about__container bd-grid">
-                    <!-- Add assets/img/about.jpg, then uncomment: the layout switches to two columns by itself
-                    <div class="about__img">
-                        <img src="assets/img/about.jpg" alt="Aashik">
-                    </div> -->
-                    
-                    <div>
-                        <h2 class="about__subtitle">I'm Aashik</h2>
-                        <p class="about__text">
-                As an Electrical Engineering Master's student at the <strong>Universität Stuttgart</strong> specializing in <strong>Smart Systems</strong>, I build the complete bridge from the physical world to intelligent software.
-            </p>
-
-            <p class="about__text">
-                My passion is to combine hardware-level <strong>sensor data</strong> and <strong>signal processing</strong> with modern <strong>AI/ML</strong> and deploy them as robust, <strong>full-stack applications</strong>. I don't just analyze data; I build the entire system that captures, processes, and acts on it.
-            </p>
-
-            <p class="about__text">
-                My experience is built on three core pillars:
-            </p>
-
-            <ul class="about__list">
-                <li>
-                    <strong>🤖 AI & Machine Learning:</strong> I have hands-on experience developing AI-driven solutions. At EY, I built a platform using <strong>LLMs (GPT-4, Gemini)</strong> and <strong>FastAPI</strong> to translate natural language into SQL queries. I am skilled in <strong>prompt engineering</strong> and evaluating models for tasks like data extraction and computer vision.
-                </li>
-                <br> <li>
-                    <strong>📡 Smart Systems & IoT:</strong> I build systems that interact with the real world. My M.Sc. projects include designing <strong>real-time sensor pipelines</strong> on <strong>Raspberry Pi</strong> using <strong>Python</strong> and <strong>RabbitMQ (MQTT)</strong>. I also have practical experience in <strong>Sensor Fusion</strong>, performing <strong>LiDAR-Camera calibration (Autoware)</strong> for autonomous systems.
-                </li>
-                <br> <li>
-                    <strong>☁️ Full-Stack & Cloud Deployment:</strong> I deliver complete, production-ready solutions. I have designed, developed, and deployed full-stack applications using <strong>Django, React,</strong> and <strong>PostgreSQL</strong>. I am highly proficient in containerization with <strong>Docker</strong>, building automated <strong>CI/CD pipelines</strong>, and managing cloud infrastructure (<strong>Azure, DigitalOcean</strong>).
-                </li>
-            </ul>
-            
-            <br> <p class="about__text">
-                My goal is to apply these skills to solve complex challenges in <strong>Industrie 4.0</strong>, <strong>autonomous systems</strong>, or <strong>intelligent infrastructure</strong>. I am actively seeking <strong>Werkstudent (Working Student)</strong> roles, <strong>Internships</strong>, or a <strong>Master's Thesis</strong> opportunity where I can make a tangible impact.
-            </p>
-            
-            <p class="about__text">
-                I am always open to connecting with professionals in the tech, industrial, and automotive sectors.
-            </p>  
-                    </div>                                   
-                </div>
-            </section>
-
-            <!--===== SKILL GRAPH (data lives in assets/js/skill-data.js) =====-->
-            <section class="sg section" id="skill-graph">
-                <h2 class="section-title">Skill Graph</h2>
-
-                <div class="sg__wrap" id="skillgraph" data-mode="graph" hidden>
-                    <div class="sg__top">
-                        <div>
-                            <p class="sg__intro">Every skill, and the job, project or course behind it.</p>
-                            <p class="sg__stats sg__muted"></p>
-                        </div>
-                        <input type="search" class="sg__search" placeholder="Search skills, projects, courses" aria-label="Search skills, projects and courses">
+                <div>
+                    <p>I'm studying for an M.Sc. in Electrical Engineering (Smart Systems) at Universität Stuttgart. Before that I spent nearly three years at EY GDS, working on AI tools, web apps and VR training.</p>
+                    <p>I'm looking for a working student role, an internship or a Master's thesis in smart systems, robotics or AI.</p>
+                    <div class="hero__links">
+                        <a href="#contact" class="button">Get in touch</a>
+                        <a href="https://www.linkedin.com/in/aashikms/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://github.com/iamaashikms" target="_blank" rel="noopener">GitHub</a>
                     </div>
+                </div>
+            </div>
 
+            <!-- ===== SKILL MAP (data lives in assets/js/skill-data.js) ===== -->
+            <section class="skills" id="skills">
+                <div class="sg__wrap" id="skillgraph" data-mode="graph" hidden>
+                    <div class="sg__head">
+                        <h2>Skill map</h2>
+                        <p>Every skill, and the job, project or course behind it. Pick a dot to see where I used it.</p>
+                        <p class="sg__stats sg__muted"></p>
+                    </div>
+                    <div class="sg__main">
+                        <div class="sg__stage is-new">
+                            <svg class="sg__svg" role="img" aria-label="Skill map. The List view shows the same skills as text."></svg>
+                            <div class="sg__zoom">
+                                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                                <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                                <button type="button" data-zoom="reset" aria-label="Reset the map">⟲</button>
+                            </div>
+                        </div>
+                        <div class="sg__list"></div>
+                    </div>
+                    <aside class="sg__panel" aria-live="polite" aria-label="Details"></aside>
                     <div class="sg__filters">
-                        <div class="sg__filter"><span class="sg__label">View</span><div class="sg__chips">
-                            <button type="button" class="sg__chip" data-view="graph" aria-pressed="true">Graph</button>
-                            <button type="button" class="sg__chip" data-view="list" aria-pressed="false">List</button>
-                        </div></div>
+                        <div class="sg__bar-top">
+                            <div class="sg__tabs">
+                                <button type="button" class="sg__chip" data-view="graph" aria-pressed="true">Map</button>
+                                <button type="button" class="sg__chip" data-view="list" aria-pressed="false">List</button>
+                            </div>
+                            <select class="sg__picker" aria-label="Show skills from one job, project or course"><option value="">All work and study</option></select>
+                            <input type="search" class="sg__search" placeholder="Search skills" aria-label="Search skills, projects and courses">
+                        </div>
                         <div class="sg__filter"><span class="sg__label">Discipline</span><div class="sg__chips" data-row="disc"></div></div>
-                        <div class="sg__filter"><span class="sg__label">Experience</span><div class="sg__chips" data-row="job"></div></div>
-                        <div class="sg__filter"><span class="sg__label">Projects</span><div class="sg__chips" data-row="project"></div></div>
-                        <div class="sg__filter"><span class="sg__label">Study</span><div class="sg__chips" data-row="study"></div></div>
                         <div class="sg__filter"><span class="sg__label">Level</span><div class="sg__chips" data-row="level"></div></div>
                     </div>
+                </div>
+            </section>
 
-                    <div class="sg__body">
-                        <div class="sg__main">
-                            <div class="sg__stage">
-                                <svg class="sg__svg" role="img" aria-label="Skill graph. The List view shows the same skills as text."></svg>
-                                <div class="sg__zoom">
-                                    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-                                    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-                                    <button type="button" data-zoom="reset" aria-label="Reset the graph">⟲</button>
-                                </div>
-                            </div>
-                            <div class="sg__list"></div>
-                        </div>
-                        <aside class="sg__panel" aria-live="polite" aria-label="Details"></aside>
+            <!-- ===== EXPERIENCE ===== data-skills lists the skills of that job from skill-data.js -->
+            <section class="section" id="experience">
+                <h2>Experience</h2>
+                <div class="timeline" id="timeline"></div>
+
+                <article class="entry" id="meerblick">
+                    <p class="entry__when">Nov 2025 – Jan 2026</p>
+                    <div>
+                        <h3>Full-Stack Developer, working student</h3>
+                        <p class="entry__org">Meerblick.de, Stuttgart</p>
+                        <p class="entry__text">Rebuilt the website's frontend and connected it to a hotel reservation system.</p>
+                        <details class="more"><summary><span class="more__show">Show details</span><span class="more__hide">Hide details</span></summary><ul>
+                            <li>Replaced legacy UI with responsive React and Tailwind CSS components.</li>
+                            <li>Built a Node.js layer for the HRS hotel reservation API, with authentication, error handling and rate limiting.</li>
+                            <li>Turned the API's nested XML into clean JSON for the frontend.</li>
+                            <li>Made results appear faster by filtering on the server and paging in the browser.</li>
+                        </ul></details>
+                        <div class="tags" data-skills="meerblick"></div>
+                    </div>
+                </article>
+
+                <article class="entry" id="otterstone">
+                    <p class="entry__when">May 2025 – Aug 2025</p>
+                    <div>
+                        <h3>Full-Stack Developer, working student</h3>
+                        <p class="entry__org">OtterStone</p>
+                        <p class="entry__text">Built and deployed web apps with Django, PostgreSQL and React.</p>
+                        <details class="more"><summary><span class="more__show">Show details</span><span class="more__hide">Hide details</span></summary><ul>
+                            <li>Made shapes that users can draw and edit live in the browser, using Konva.js.</li>
+                            <li>Extended Django's user system with role-based access.</li>
+                            <li>Automated builds, tests and releases to DigitalOcean with Docker and GitHub Actions.</li>
+                        </ul></details>
+                        <div class="tags" data-skills="otterstone"></div>
+                    </div>
+                </article>
+
+                <article class="entry" id="ey">
+                    <p class="entry__when">Nov 2021 – Sep 2024</p>
+                    <div>
+                        <h3>Associate, AI and Software Engineering</h3>
+                        <p class="entry__org">EY GDS, India (Trivandrum until January 2024, then Kochi)</p>
+                        <p class="entry__text">Worked across AI, web development and virtual reality for enterprise clients and internal teams.</p>
+                        <details class="more"><summary><span class="more__show">Show details</span><span class="more__hide">Hide details</span></summary><ul>
+                            <li>Extended a FastAPI service so people could query company data in plain English, with GPT-4 writing the SQL.</li>
+                            <li>Compared GPT-3.5, GPT-4, Gemini and Claude on diagrams, data extraction and document questions, to guide which model went into production.</li>
+                            <li>Maintained a React and .NET app for an oil and gas client, and added GPT-based tagging of chemical processes.</li>
+                            <li>Wrote .NET 6 APIs on SQL Server for an HR portal.</li>
+                            <li>Built a Unity VR simulation for training on hazardous equipment, which cut training time by 30%.</li>
+                            <li>Created more than 20 virtual offices that made remote onboarding 40% more efficient.</li>
+                        </ul></details>
+                        <div class="tags" data-skills="ey"></div>
+                    </div>
+                </article>
+
+                <article class="entry" id="nodal">
+                    <p class="entry__when">Sep 2020 – Jun 2021</p>
+                    <div>
+                        <h3>Research Intern, Sensor Fusion</h3>
+                        <p class="entry__org">Nodal Centre for Research and AI, Government Engineering College Thrissur</p>
+                        <p class="entry__text">Calibrated a LiDAR and a depth camera so a self-driving vehicle platform could see with both at once.</p>
+                        <details class="more"><summary><span class="more__show">Show details</span><span class="more__hide">Hide details</span></summary><ul>
+                            <li>Measured the camera's lens properties with checkerboard calibration.</li>
+                            <li>Computed the transform between an RS-16 LiDAR and an Intel RealSense camera with Autoware.</li>
+                            <li>Checked the result by projecting LiDAR points onto the camera image.</li>
+                        </ul></details>
+                        <div class="tags" data-skills="nodal"></div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ===== EDUCATION ===== -->
+            <section class="section" id="education">
+                <h2>Education</h2>
+                <article class="entry" id="msc">
+                    <p class="entry__when">Oct 2024 – Present</p>
+                    <div>
+                        <h3>M.Sc. Electrical Engineering, Smart Systems</h3>
+                        <p class="entry__org">Universität Stuttgart, Germany</p>
+                        <p class="entry__text">Computer vision, data fusion and resilience in sensor networks, detection and pattern recognition, and software engineering for real-time systems.</p>
+                    </div>
+                </article>
+                <article class="entry" id="btech">
+                    <p class="entry__when">Aug 2017 – Jun 2021</p>
+                    <div>
+                        <h3>B.Tech. Electrical and Electronics Engineering</h3>
+                        <p class="entry__org">Government Engineering College Thrissur, India (APJ Abdul Kalam Technological University)</p>
+                        <p class="entry__text">Control systems, signal processing, power electronics, electrical machines, embedded systems and programming. I spent my first year at Mar Athanasius College of Engineering.</p>
+                    </div>
+                </article>
+                <div class="facts">
+                    <div>
+                        <h3>Certificates</h3>
+                        <ul>
+                            <li>Microsoft Azure Fundamentals (AZ-900)</li>
+                            <li>Open Source Software Development, Linux and Git</li>
+                            <li>MATLAB Onramp</li>
+                            <li>Demystifying Networking, NPTEL</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Awards</h3>
+                        <ul>
+                            <li>GDS User Recognition Award, EY, 2023</li>
+                            <li>Spot Award, EY GDS, 2022</li>
+                            <li>Special Prize for a humanoid teaching robot, TEKON KTU Tech Fest, 2019</li>
+                            <li>Arctic Code Vault Contributor, GitHub</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Languages</h3>
+                        <ul>
+                            <li>Malayalam, native</li>
+                            <li>English, C2</li>
+                            <li>German, A2</li>
+                            <li>Hindi and Tamil, limited working level</li>
+                        </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- ===== WORK =====
-            <section class="work section" id="work">
-                <h2 class="section-title">Work</h2>
-
-                <div class="work__container bd-grid">
-                    <a href="" class="work__img">
-                        <img src="assets/img/work1.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work2.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work3.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work4.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work5.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work6.jpg" alt="">
-                    </a>
+            <!-- ===== PROJECTS ===== -->
+            <section class="section" id="projects">
+                <h2>Projects</h2>
+                <div class="projects">
+                    <article class="project">
+                        <h3><a href="https://github.com/MarioScheich/Smart-office-space-project" target="_blank" rel="noopener">Smart Office IoT</a></h3>
+                        <p>Watches the air in an office with sensors on a Raspberry Pi and emails people when it gets bad. Weather and calendar data add context.</p>
+                        <p class="project__when">Universität Stuttgart, 2025</p>
+                        <div class="tags" data-skills="office"></div>
+                    </article>
+                    <article class="project">
+                        <h3><a href="https://github.com/iamaashikms/local_pdf_translator" target="_blank" rel="noopener">Local PDF Translator</a></h3>
+                        <p>Translates PDFs into English on your own computer and keeps the layout, images and tables. Works without internet once installed.</p>
+                        <p class="project__when">2026</p>
+                        <div class="tags" data-skills="pdf"></div>
+                    </article>
+                    <article class="project">
+                        <h3><a href="https://github.com/iamaashikms/kelkkam-malayalam-tts" target="_blank" rel="noopener">Kelkkam</a></h3>
+                        <p>Reads Malayalam text aloud in 15 voices, offline, and saves it as audio. Runs on Mac, Windows and Linux.</p>
+                        <p class="project__when">Open source, 2026</p>
+                        <div class="tags" data-skills="kelkkam"></div>
+                    </article>
+                    <article class="project">
+                        <h3><a href="https://github.com/iamaashikms/video-studio" target="_blank" rel="noopener">Video Studio</a></h3>
+                        <p>A video editor that runs on your own computer. Edit on a timeline by hand, or type what you want and let AI make the change.</p>
+                        <p class="project__when">2026</p>
+                        <div class="tags" data-skills="studio"></div>
+                    </article>
+                    <article class="project">
+                        <h3><a href="https://github.com/iamaashikms/Design_project2019" target="_blank" rel="noopener">Smart Classroom</a></h3>
+                        <p>Switches classroom lights and fans by who is in the room and how warm it is. Cut energy use by 20%.</p>
+                        <p class="project__when">Government Engineering College Thrissur, 2019</p>
+                        <div class="tags" data-skills="classroom"></div>
+                    </article>
+                    <article class="project">
+                        <h3><a href="https://github.com/iamaashikms/WebEmailScraper" target="_blank" rel="noopener">Web Email Extractor</a></h3>
+                        <p>Finds email addresses on web pages, including ones that are encoded or only appear after JavaScript runs.</p>
+                        <p class="project__when">Open source, 2025</p>
+                        <div class="tags" data-skills="email"></div>
+                    </article>
                 </div>
-            </section> -->
+                <p class="projects-more">Smaller tools: <a href="https://github.com/iamaashikms/CoverLetterBot" target="_blank" rel="noopener">CoverLetterBot</a> drafts cover letters from a job description, and <a href="https://github.com/iamaashikms/NeatPDF" target="_blank" rel="noopener">NeatPDF</a> merges, cleans and converts PDFs.</p>
+            </section>
 
-            <!--===== CONTACT =====-->
-            <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
-
-                <div class="contact__container bd-grid">
-                    <!-- Submit opens the visitor's mail app with the message filled in (see main.js) -->
-                    <form id="contact-form" class="contact__form" action="mailto:msaashikms@gmail.com">
-                        <label for="contact-name" class="contact__label">Full Name</label>
-                        <input type="text" id="contact-name" name="name" placeholder="J. Doe" autocomplete="name" required class="contact__input">
-
-                        <label for="contact-email" class="contact__label">E-mail</label>
-                        <input type="email" id="contact-email" name="email" placeholder="example@examplemail.com" autocomplete="email" required class="contact__input">
-
-                        <label for="contact-message" class="contact__label">Message</label>
-                        <textarea id="contact-message" name="message" rows="10" placeholder="Message" required class="contact__input"></textarea>
-
-                        <button type="submit" class="contact__button button">Submit</button>
-                        <p class="contact__direct">Or write to <a href="mailto:msaashikms@gmail.com">msaashikms@gmail.com</a></p>
+            <!-- ===== CONTACT ===== -->
+            <section class="section" id="contact">
+                <h2>Contact</h2>
+                <div class="contact">
+                    <div>
+                        <p>Hiring, supervising a thesis, or curious about a project? Write to me.</p>
+                        <ul class="contact__links">
+                            <li><a href="mailto:msaashikms@gmail.com" class="contact__mail">msaashikms@gmail.com</a></li>
+                            <li><a href="https://www.linkedin.com/in/aashikms/" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li><a href="https://github.com/iamaashikms" target="_blank" rel="noopener">GitHub</a></li>
+                        </ul>
+                    </div>
+                    <!-- The button opens the visitor's mail app with the message filled in (see main.js) -->
+                    <form id="contact-form" action="mailto:msaashikms@gmail.com">
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" name="name" autocomplete="name" required class="field">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" name="email" autocomplete="email" required class="field">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="5" required class="field"></textarea>
+                        <button type="submit" class="button">Open in my mail app</button>
                     </form>
                 </div>
-
             </section>
         </main>
 
-        <!--===== FOOTER =====-->
-        <footer class="footer">
-            <p class="footer__title">Aashik</p>
-            <div class="footer__social">
-                <a href="https://www.linkedin.com/in/aashikms/" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer__icon"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/iamaashikms" target="_blank" rel="noopener" aria-label="GitHub" class="footer__icon"><i class='bx bxl-github'></i></a>
-            </div>
-            <p class="footer__copy">&#169; Aashik M S. All rights reserved</p>
-        </footer>
+        <footer class="footer"><p class="wrap">&#169; Aashik M S</p></footer>
 
-
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
-
-        <!--===== SKILL GRAPH =====-->
         <script src="assets/js/skill-data.js"></script>
         <script src="assets/js/skill-graph.js"></script>
-
-        <!--===== MAIN JS =====-->
         <script src="assets/js/main.js"></script>
     </body>
 </html>
-
-
-
-
