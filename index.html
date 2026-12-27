@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
         <link rel="stylesheet" href="assets/css/styles.css">
 
@@ -23,15 +23,15 @@
                     <ul class="nav__list">
                         <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
                         <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
+                        <li class="nav__item"><a href="#skill-graph" class="nav__link">Skill Graph</a></li>
                         <!-- <li class="nav__item"><a href="#work" class="nav__link">Work</a></li> -->
                         <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
                     </ul>
                 </div>
 
-                <div class="nav__toggle" id="nav-toggle">
+                <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
                     <i class='bx bx-menu'></i>
-                </div>
+                </button>
             </nav>
         </header>
 
@@ -67,9 +67,10 @@
                 <h2 class="section-title">About</h2>
 
                 <div class="about__container bd-grid">
+                    <!-- Add assets/img/about.jpg, then uncomment: the layout switches to two columns by itself
                     <div class="about__img">
-                        <img src="assets/img/about.jpg" alt="">
-                    </div>
+                        <img src="assets/img/about.jpg" alt="Aashik">
+                    </div> -->
                     
                     <div>
                         <h2 class="about__subtitle">I'am Aashik</h2>
@@ -108,124 +109,47 @@
                 </div>
             </section>
 
-            <!--===== SKILLS =====-->
-            <section class="skills section" id="skills">
-            <h2 class="section-title">Skills</h2>
+            <!--===== SKILL GRAPH (data lives in assets/js/skill-data.js) =====-->
+            <section class="sg section" id="skill-graph">
+                <h2 class="section-title">Skill Graph</h2>
 
-            <div class="skills__container bd-grid">          
-                <div>
-                    <h2 class="skills__subtitle">Profesional Skills</h2>
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bxl-python skills__icon'></i>
-                            <span class="skills__name">PYTHON</span>
-                        </div>
-                        <div class="skills__bar skills__python">
-
-                        </div>
+                <div class="sg__wrap" id="skillgraph" data-mode="graph" hidden>
+                    <div class="sg__top">
                         <div>
-                            <span class="skills__percentage">95%</span>
+                            <p class="sg__intro">Every skill, and the job, project or course behind it.</p>
+                            <p class="sg__stats sg__muted"></p>
                         </div>
-                    </div>
-                    
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bxl-django skills__icon'></i>
-                            <span class="skills__name">DJANGO</span>
-                        </div>
-                        <div class="skills__bar skills__django">
-                            
-                        </div>
-                        <div>
-                            <span class="skills__percentage">90%</span>
-                        </div>
+                        <input type="search" class="sg__search" placeholder="Search skills, projects, courses" aria-label="Search skills, projects and courses">
                     </div>
 
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bxl-react skills__icon' ></i>
-                            <span class="skills__name">REACT</span>
-                        </div>
-                        <div class="skills__bar skills__react">
-                            
-                        </div>
-                        <div>
-                            <span class="skills__percentage">85%</span>
-                        </div>
+                    <div class="sg__filters">
+                        <div class="sg__filter"><span class="sg__label">View</span><div class="sg__chips">
+                            <button type="button" class="sg__chip" data-view="graph" aria-pressed="true">Graph</button>
+                            <button type="button" class="sg__chip" data-view="list" aria-pressed="false">List</button>
+                        </div></div>
+                        <div class="sg__filter"><span class="sg__label">Discipline</span><div class="sg__chips" data-row="disc"></div></div>
+                        <div class="sg__filter"><span class="sg__label">Experience</span><div class="sg__chips" data-row="job"></div></div>
+                        <div class="sg__filter"><span class="sg__label">Projects</span><div class="sg__chips" data-row="project"></div></div>
+                        <div class="sg__filter"><span class="sg__label">Study</span><div class="sg__chips" data-row="study"></div></div>
+                        <div class="sg__filter"><span class="sg__label">Level</span><div class="sg__chips" data-row="level"></div></div>
                     </div>
 
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bxl-docker skills__icon'></i>
-                            <span class="skills__name">DOCKER</span>
+                    <div class="sg__body">
+                        <div class="sg__main">
+                            <div class="sg__stage">
+                                <svg class="sg__svg" role="img" aria-label="Skill graph. The List view shows the same skills as text."></svg>
+                                <div class="sg__zoom">
+                                    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                                    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                                    <button type="button" data-zoom="reset" aria-label="Reset the graph">⟲</button>
+                                </div>
+                            </div>
+                            <div class="sg__list"></div>
                         </div>
-                        <div class="skills__bar skills__docker">
-                            
-                        </div>
-                        <div>
-                            <span class="skills__percentage">85%</span>
-                        </div>
+                        <aside class="sg__panel" aria-live="polite" aria-label="Details"></aside>
                     </div>
-
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bx-server skills__icon'></i> 
-                            <span class="skills__name">FASTAPI</span>
-                        </div>
-                        <div class="skills__bar skills__fastapi">
-                            
-                        </div>
-                        <div>
-                            <span class="skills__percentage">80%</span>
-                        </div>
-                    </div>
-                    
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bx-brain skills__icon'></i>
-                            <span class="skills__name">AI / MACHINE LEARNING</span>
-                        </div>
-                        <div class="skills__bar skills__ai">
-                            
-                        </div>
-                        <div>
-                            <span class="skills__percentage">75%</span>
-                        </div>
-                    </div>
-
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bxl-c-sharp skills__icon'></i>
-                            <span class="skills__name">C# / .NET</span>
-                        </div>
-                        <div class="skills__bar skills__csharp">
-                            
-                        </div>
-                        <div>
-                            <span class="skills__percentage">70%</span>
-                        </div>
-                    </div>
-
-                    <div class="skills__data">
-                        <div class="skills__names">
-                            <i class='bx bxl-javascript skills__icon'></i>
-                            <span class="skills__name">JAVASCRIPT</span>
-                        </div>
-                        <div class="skills__bar skills__js">
-                            
-                        </div>
-                        <div>
-                            <span class="skills__percentage">70%</span>
-                        </div>
-                    </div>
-
                 </div>
-                
-                <div>              
-                    <img src="assets/img/work3.jpg" alt="" class="skills__img">
-                </div>
-            </div>
-        </section>
+            </section>
 
             <!-- ===== WORK =====
             <section class="work section" id="work">
@@ -257,26 +181,22 @@
             <section class="contact section" id="contact">
                 <h2 class="section-title">Contact</h2>
 
-                <!-- <div class="contact__container bd-grid">
-                    <form action="" class="contact__form" action="mailto:megan.sime@idoxgroup.com">
-                        <input type="text" placeholder="Name" class="contact__input">
-                        <input type="mail" placeholder="Email" class="contact__input">
-                        <textarea name="" id="" cols="0" rows="10" class="contact__input"></textarea>
-                        <input href="mailto:address?subject=Enquiry&body=message" type="button" value="Send" class="contact__button button">
-                    </form>
-                </div> -->
-
                 <div class="contact__container bd-grid">
-                <form id="contacts-form" class="contact__form" action="mailto:megan.sime@idoxgroup.com">
-                    <ul>
-                        <li style = "color: #FFFFFF">Full Name:<input type="text" placeholder = "J. Doe" name = "signature" id = 'signature' class="contact__input"/></li>
-                        <li style = "color: #FFFFFF">E-mail:<input type="text" placeholder = "www.example@examplemail.com" name = "address" id = 'address' class="contact__input"/></li>
-                        <li style = "color: #FFFFFF">Message:<textarea name="" id="" cols="0" rows="10" placeholder = "Message" name = "message" id = 'message'class="contact__input"></textarea></li>
-                
-                        <a href="mailto:address?subject=Enquiry&body=message" class="contact__button button">Submit</a>
-                    </ul>
-                </form>
-            </div>
+                    <!-- Submit opens the visitor's mail app with the message filled in (see main.js) -->
+                    <form id="contact-form" class="contact__form" action="mailto:msaashikms@gmail.com">
+                        <label for="contact-name" class="contact__label">Full Name</label>
+                        <input type="text" id="contact-name" name="name" placeholder="J. Doe" autocomplete="name" required class="contact__input">
+
+                        <label for="contact-email" class="contact__label">E-mail</label>
+                        <input type="email" id="contact-email" name="email" placeholder="example@examplemail.com" autocomplete="email" required class="contact__input">
+
+                        <label for="contact-message" class="contact__label">Message</label>
+                        <textarea id="contact-message" name="message" rows="10" placeholder="Message" required class="contact__input"></textarea>
+
+                        <button type="submit" class="contact__button button">Submit</button>
+                        <p class="contact__direct">Or write to <a href="mailto:msaashikms@gmail.com">msaashikms@gmail.com</a></p>
+                    </form>
+                </div>
 
             </section>
         </main>
@@ -295,6 +215,10 @@
 
         <!--===== SCROLL REVEAL =====-->
         <script src="https://unpkg.com/scrollreveal"></script>
+
+        <!--===== SKILL GRAPH =====-->
+        <script src="assets/js/skill-data.js"></script>
+        <script src="assets/js/skill-graph.js"></script>
 
         <!--===== MAIN JS =====-->
         <script src="assets/js/main.js"></script>

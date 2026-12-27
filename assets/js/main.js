@@ -5,7 +5,7 @@ const showMenu = (toggleId, navId) =>{
 
     if(toggle && nav){
         toggle.addEventListener('click', ()=>{
-            nav.classList.toggle('show')
+            toggle.setAttribute('aria-expanded', nav.classList.toggle('show'))
         })
     }
 }
@@ -18,6 +18,7 @@ function linkAction(){
     const navMenu = document.getElementById('nav-menu')
     // When we click on each nav__link, we remove the show-menu class
     navMenu.classList.remove('show')
+    document.getElementById('nav-toggle').setAttribute('aria-expanded', 'false')
 }
 navLink.forEach(n => n.addEventListener('click', linkAction))
 
@@ -42,6 +43,18 @@ const scrollActive = () =>{
 }
 window.addEventListener('scroll', scrollActive)
 
+/*===== CONTACT FORM =====*/
+// The site has no server, so the message is handed to the visitor's mail app
+const contactForm = document.getElementById('contact-form')
+
+contactForm.addEventListener('submit', e =>{
+    e.preventDefault()
+    const { name, email, message } = Object.fromEntries(new FormData(contactForm))
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`)
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`.replace(/\r?\n/g, '\r\n'))
+    window.location.href = `${contactForm.action}?subject=${subject}&body=${body}`
+})
+
 /*===== SCROLL REVEAL ANIMATION =====*/
 const sr = ScrollReveal({
     origin: 'top',
@@ -51,7 +64,7 @@ const sr = ScrollReveal({
 //     reset: true
 });
 
-sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text',{}); 
-sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img',{delay: 400}); 
+sr.reveal('.home__data, .about__img',{}); 
+sr.reveal('.home__img, .about__subtitle, .about__text',{delay: 400}); 
 sr.reveal('.home__social-icon',{ interval: 200}); 
-sr.reveal('.skills__data, .work__img, .contact__input',{interval: 200}); 
+sr.reveal('.work__img, .contact__input',{interval: 200}); 
