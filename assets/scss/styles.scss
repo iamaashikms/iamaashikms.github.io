@@ -928,4 +928,17 @@ summary:focus-visible,
     font-size: .9375rem;
     color: var(--muted);
     border-top: 1px solid var(--line);
+
+    .wrap{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0 2rem;
+    }
+    a{
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
 }
